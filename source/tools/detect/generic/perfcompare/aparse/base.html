@@ -1,0 +1,312 @@
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<html align='left'>
+        <h1 align="center">迁移对比报告</h1>
+        <body>
+                <h2>1. 报告综述</h2>
+                <p>迁移对比工具由 ATrace 以及 AParse 组成, ATrace实现对业务迁移前后资源开销数据的自动化采集, AParse 解析并生成迁移对比报告。</p>
+                <p>该报告从系统级别以及进程级别这两个角度, 根据CPU、内存、硬盘以及网络这四类资源开销情况, 为场景客户提供数据参考, 为迁移到倚天提供驱动力。</p>
+                <table align="center" border="1" cellpadding="10">
+                        <th></th>
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td>主机</td>
+                                <td>{{ hostname_before }}</td>
+                                <td>{{ hostname_after }}</td>
+                        </tr>
+                        <tr>
+                                <td>架构</td>
+                                <td>{{ arch_before }}</td>
+                                <td>{{ arch_after }}</td>
+                        </tr>
+                </table>
+                <h2>2. 系统总体资源使用情况</h2>
+                <h3>2.1 CPU使用情况</h3>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        <img src='before/CPU_time.jpg' alt="CPU_Time" width=100%>
+                                        <img src='before/Per-CPU_Utils.jpg' alt="PerCPU-Time" width=100%>
+                                        <img src='before/CPU_Load_avg.jpg' alt="CPU_Load_Avg" width=100%>
+                                        <p>每个核上CPU利用率前五高的任务</p>
+                                        <img src='before/TaskUsage.jpg' alt="TaskUsage" width=100%>                                      
+                                </td>
+                                <td align="center">
+                                        <img src='after/CPU_time.jpg' alt="CPU_Time" width=100%>
+                                        <img src='after/Per-CPU_Utils.jpg' alt="PerCPU-Time" width=100%>
+                                        <img src='after/CPU_Load_avg.jpg' alt="CPU_Load_Avg" width=100%>
+                                        <p>每个核CPU上利用率前五高的任务</p>
+                                        <img src='after/TaskUsage.jpg' alt="TaskUsage" width=100%>
+                                </td>  
+                        </tr>                      
+                </table>
+                <h3>2.2 内存使用情况</h3>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        <img src='before/MEM_Utils.jpg' alt="Mem_Utils" width=100%>
+                                </td>
+                                <td align="center">
+                                        <img src='after/MEM_Utils.jpg' alt="Mem_Utils" width=100%>
+                                </td>
+                        </tr>
+                </table>
+                <h3>2.3 硬盘使用情况</h3>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        <img src='before/alldisk_io_status1.jpg' alt='alldisk_io_status1.jpg' width=100%>
+                                        <img src='before/alldisk_io_status2.jpg' alt='alldisk_io_status2.jpg' width=100%>
+                                {% for disk in disk_before %}
+                                        <img src='before/{{ disk }}_io_status1.jpg' alt='{{ disk }}_io_status' width=100%> 
+                                        <img src='before/{{ disk }}_io_status2.jpg' alt='{{ disk }}_io_status' width=100%> 
+                                        <img src='before/{{ disk }}_avque.jpg' alt='{{ disk }}_avque' width=100%>
+                                {% endfor %}
+                                </td>
+                                <td align="center">
+                                        <img src='after/alldisk_io_status1.jpg' alt='alldisk_io_status1.jpg' width=100%>
+                                        <img src='after/alldisk_io_status2.jpg' alt='alldisk_io_status2.jpg' width=100%>
+                                {% for disk in disk_after %}                   
+                                        <img src='after/{{ disk }}_io_status1.jpg' alt='{{ disk }}_io_status' width=100%> 
+                                        <img src='after/{{ disk }}_io_status2.jpg' alt='{{ disk }}_io_status' width=100%> 
+                                        <img src='after/{{ disk }}_avque.jpg' alt='{{ disk }}_avque' width=100%>
+                                {% endfor %} 
+                                </td>  
+                        </tr>                     
+                </table>
+                <h3>2.4 系统压力情况</h3>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        <img src='before/PSI_cpusome.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='before/PSI_memsome.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='before/PSI_memfull.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='before/PSI_iosome.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='before/PSI_iofull.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='before/PSI_cputotal.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='before/PSI_memtotal.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='before/PSI_iototal.jpg' alt="PSI is not supported" width=100%> 
+                                </td>
+                                <td align="center">
+                                        <img src='after/PSI_cpusome.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='after/PSI_memsome.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='after/PSI_memfull.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='after/PSI_iosome.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='after/PSI_iofull.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='after/PSI_cputotal.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='after/PSI_memtotal.jpg' alt="PSI is not supported" width=100%> 
+                                        <img src='after/PSI_iototal.jpg' alt="PSI is not supported" width=100%> 
+                                </td>  
+                        </tr>                      
+                </table>
+                <h3>2.4 网络使用情况</h3>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        <img src='before/NET_Stats.jpg' alt="Net_Stats" width=100%> 
+                                </td>
+                                <td align="center">
+                                        <img src='after/NET_Stats.jpg' alt="Net_Stats" width=100%> 
+                                </td>  
+                        </tr>                      
+                </table>
+                <h2>3. 指定进程资源使用情况</h2>
+                {% if has_proc %}
+                <table align="center" border="1" cellpadding="10">
+                        <tr>
+                                <th></th>
+                                <th>PID</th>
+                                <th>NAME</th>
+                                <th>COMMAND</th>
+                        </tr>
+                        <tr>
+                                <th rowspan={{ nr_proc }}>迁移前</th>
+                        </tr>
+                        {% for proc_before in procs_before %}
+                        <tr>    
+                                <td>{{ proc_before[0] }}</td>
+                                <td>{{ proc_before[1][0] }}</td>
+                                <td>{{ proc_before[1][1] }}</td>
+                        </tr>  
+                        {% endfor %} 
+                        <tr>
+                                <th rowspan={{ nr_proc }}>迁移后</th>
+                        </tr>
+                        {% for proc_after in procs_after %}
+                        <tr>    
+                                <td>{{ proc_after[0] }}</td>
+                                <td>{{ proc_after[1][0] }}</td>
+                                <td>{{ proc_after[1][1] }}</td>
+                        </tr>  
+                        {% endfor %} 
+                </table>
+                <h3>3.1 CPU使用情况</h3>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        {% for proc_before in procs_before %}
+                                                <img src='before/{{ proc_before[0] }}-CPU_Utils.jpg' alt="Proc_CPU" width=100%>
+                                                <img src='before/{{ proc_before[0] }}-SchedStat-runtime.jpg' alt="Proc_SchedStat" width=100%>
+                                                <img src='before/{{ proc_before[0] }}-SchedStat-rundelay.jpg' alt="Proc_SchedStat" width=100%>
+                                                <img src='before/{{ proc_before[0] }}-pcount.jpg' alt="Proc_pcount" width=100%>
+                                                <img src='before/{{ proc_before[0] }}-voluntary_ctxt_switches.jpg' alt="Proc_voluntary_ctxt_switches" width=100%> 
+                                                <img src='before/{{ proc_before[0] }}-nonvoluntary_ctxt_switches.jpg' alt="Proc_nonvoluntary_ctxt_switches" width=100%> 
+                                        {% endfor %}
+                                </td>
+                                <td align="center">
+                                        {% for proc_after in procs_after %}
+                                                <img src='after/{{ proc_after[0] }}-CPU_Utils.jpg' alt="Proc_CPU" width=100%>
+                                                <img src='after/{{ proc_after[0] }}-SchedStat-runtime.jpg' alt="Proc_SchedStat" width=100%>
+                                                <img src='after/{{ proc_after[0] }}-SchedStat-rundelay.jpg' alt="Proc_SchedStat" width=100%>
+                                                <img src='after/{{ proc_after[0] }}-pcount.jpg' alt="Proc_pcount" width=100%>
+                                                <img src='after/{{ proc_after[0] }}-voluntary_ctxt_switches.jpg' alt="Proc_voluntary_ctxt_switches" width=100%> 
+                                                <img src='after/{{ proc_after[0] }}-nonvoluntary_ctxt_switches.jpg' alt="Proc_nonvoluntary_ctxt_switches" width=100%>                                                
+                                        {% endfor %}
+                                </td>
+                        </tr>
+                </table>
+                <h3>3.2 内存使用情况</h3>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        {% for proc_before in procs_before %}
+                                                <img src='before/{{ proc_before[0] }}-PageFault.jpg' alt="Proc_PageFault" width=100%>
+                                                <img src='before/{{ proc_before[0] }}-MemInfo1.jpg' alt="Proc_MemInfo" width=100%>
+                                                <img src='before/{{ proc_before[0] }}-MemInfo2.jpg' alt="Proc_MemInfo" width=100%>
+                                                <img src='before/{{ proc_before[0] }}-MemInfo3.jpg' alt="Proc_MemInfo" width=100%>
+                                                <img src='before/{{ proc_before[0] }}-MemInfo4.jpg' alt="Proc_MemInfo" width=100%>
+                                                <img src='before/{{ proc_before[0] }}-MemInfo5.jpg' alt="Proc_MemInfo" width=100%>
+                                                <img src='before/{{ proc_before[0] }}-MemInfo6.jpg' alt="Proc_MemInfo" width=100%>
+                                        {% endfor %}
+                                </td>
+                                <td align="center">
+                                        {% for proc_after in procs_after %}
+                                                <img src='after/{{ proc_after[0] }}-PageFault.jpg' alt="Proc_PageFault" width=100%>
+                                                <img src='after/{{ proc_after[0] }}-MemInfo1.jpg' alt="Proc_MemInfo" width=100%>
+                                                <img src='after/{{ proc_after[0] }}-MemInfo2.jpg' alt="Proc_MemInfo" width=100%>
+                                                <img src='after/{{ proc_after[0] }}-MemInfo3.jpg' alt="Proc_MemInfo" width=100%>
+                                                <img src='after/{{ proc_after[0] }}-MemInfo4.jpg' alt="Proc_MemInfo" width=100%>
+                                                <img src='after/{{ proc_after[0] }}-MemInfo5.jpg' alt="Proc_MemInfo" width=100%>
+                                                <img src='after/{{ proc_after[0] }}-MemInfo6.jpg' alt="Proc_MemInfo" width=100%>
+                                        {% endfor %}
+                                </td>                                
+                        </tr>
+                </table>                               
+                <h3>3.3 硬盘使用情况</h3>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        {% for proc_before in procs_before %}
+                                                <img src='before/{{ proc_before[0] }}-ReadDisk.jpg' alt="Proc_RDSK" width=100%>
+                                                <img src='before/{{ proc_before[0] }}-WriteDisk.jpg' alt="Proc_WDSK" width=100%>
+                                                <img src='before/{{ proc_before[0] }}-IO_Transfer.jpg' alt="Proc_WDSK" width=100%>
+                                        {% endfor %}
+                                </td>
+                                <td align="center">
+                                        {% for proc_after in procs_after %}
+                                                <img src='after/{{ proc_after[0] }}-ReadDisk.jpg' alt="Proc_RDSK" width=100%>
+                                                <img src='after/{{ proc_after[0] }}-WriteDisk.jpg' alt="Proc_WDSK" width=100%>
+                                                <img src='after/{{ proc_after[0] }}-IO_Transfer.jpg' alt="Proc_WDSK" width=100%>
+                                        {% endfor %}
+                                </td>                                
+                        </tr>
+                </table>  
+                <h3>3.4 网络使用情况</h3>  
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        {% for proc_before in procs_before %}
+                                                <img src='before/{{ proc_before[0] }}-NetInfo1.jpg' alt="Proc_NetInfo" width=100%>
+                                                <img src='before/{{ proc_before[0] }}-NetInfo2.jpg' alt="Proc_NetInfo" width=100%>
+                                        {% endfor %}
+                                </td>
+                                <td align="center">
+                                        {% for proc_after in procs_after %}
+                                                <img src='after/{{ proc_after[0] }}-NetInfo1.jpg' alt="Proc_NetInfo" width=100%>
+                                                <img src='after/{{ proc_after[0] }}-NetInfo2.jpg' alt="Proc_NetInfo" width=100%>
+                                        {% endfor %}
+                                </td>
+                        </tr>
+                </table>                    
+                {% else %}
+                <p>解析数据时未指定进程PID</p>
+                {% endif %}
+                </table>
+                <h2>4. 软中断</h2>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        <img src='before/softirq-1_1.jpg' alt="softirq: NET_TX and NET_RX 采样量不足" width=100%> 
+                                        <img src='before/softirq-1_2.jpg' alt="softirq: BLOCK and TASKLET 采样量不足" width=100%>
+                                        <img src='before/softirq-1_3.jpg' alt="softirq: HI, IRQ_POLL and HRTIMER 采样量不足" width=100%>
+                                </td>
+                                <td align="center">
+                                        <img src='after/softirq-1_1.jpg' alt="softirq: NET_TX and NET_RX 采样量不足" width=100%> 
+                                        <img src='after/softirq-1_2.jpg' alt="softirq: BLOCK and TASKLET 采样量不足" width=100%>
+                                        <img src='after/softirq-1_3.jpg' alt="softirq: HI, IRQ_POLL and HRTIMER 采样量不足" width=100%>                                      
+                                </td>  
+                        </tr>                      
+                </table>
+                <h3>4.1 软中断在CPU间分布情况</h3>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        <img src='before/softirq-HI.jpg' alt="softirq: HI 采样量不足" width=100%>
+                                        <img src='before/softirq-TIMER.jpg' alt="softirq: TIMER 采样量不足" width=100%>
+                                        <img src='before/softirq-NET_TX.jpg' alt="softirq: NET_TX 采样量不足" width=100%>
+                                        <img src='before/softirq-NET_RX.jpg' alt="softirq: NET_RX 采样量不足" width=100%>
+                                        <img src='before/softirq-BLOCK.jpg' alt="softirq: BLOCK 采样量不足" width=100%>
+                                        <img src='before/softirq-IRQ_POLL.jpg' alt="softirq: IRQ_POLL 采样量不足" width=100%>
+                                        <img src='before/softirq-TASKLET.jpg' alt="softirq: TASKLET 采样量不足" width=100%>
+                                        <img src='before/softirq-SCHED.jpg' alt="softirq: SCHED 采样量不足" width=100%>
+                                        <img src='before/softirq-HRTIMER.jpg' alt="softirq: HRTIMER 采样量不足" width=100%>
+                                        <img src='before/softirq-RCU.jpg' alt="softirq: RCU 采样量不足" width=100%>
+                                </td>
+                                <td align="center">
+                                        <img src='after/softirq-HI.jpg' alt="softirq: HI 采样量不足" width=100%>
+                                        <img src='after/softirq-TIMER.jpg' alt="softirq: TIMER 采样量不足" width=100%>
+                                        <img src='after/softirq-NET_TX.jpg' alt="softirq: NET_TX 采样量不足" width=100%>
+                                        <img src='after/softirq-NET_RX.jpg' alt="softirq: NET_RX 采样量不足" width=100%>
+                                        <img src='after/softirq-BLOCK.jpg' alt="softirq: BLOCK 采样量不足" width=100%>
+                                        <img src='after/softirq-IRQ_POLL.jpg' alt="softirq: IRQ_POLL 采样量不足" width=100%>
+                                        <img src='after/softirq-TASKLET.jpg' alt="softirq: TASKLET 采样量不足" width=100%>
+                                        <img src='after/softirq-SCHED.jpg' alt="softirq: SCHED 采样量不足" width=100%>
+                                        <img src='after/softirq-HRTIMER.jpg' alt="softirq: HRTIMER 采样量不足" width=100%>
+                                        <img src='after/softirq-RCU.jpg' alt="softirq: RCU 采样量不足" width=100%>                                       
+                                </td>  
+                        </tr>                      
+                </table>
+                <h2>5. 迁移前后各项指标对比表</h2>
+                <style type="text/css">
+                        embed{
+                        display: block;
+                        margin-left: auto;
+                        margin-right: auto;
+                        }
+                </style>
+                <embed src="report.pdf" width="800px" height="5000px" />
+                </table>
+        </body>
+</html>

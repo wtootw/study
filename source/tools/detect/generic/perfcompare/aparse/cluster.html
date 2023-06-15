@@ -1,0 +1,126 @@
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<html align='left'>
+        <h1 align="center">迁移对比报告</h1>
+        <body>
+                <h2>1. 报告综述</h2>
+                <p>迁移对比工具由 ATrace 以及 AParse 组成, ATrace实现对业务迁移前后资源开销数据的自动化采集, AParse 解析并生成迁移对比报告。</p>
+                <p>该报告从系统级别以及进程级别这两个角度, 根据CPU、内存、硬盘以及网络这四类资源开销情况, 为场景客户提供数据参考, 为迁移到倚天提供驱动力。</p>
+                <table align="center" border="1" cellpadding="10">
+                        <th></th>
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td>主机</td>
+                                <td>{{ hostname_before }}</td>
+                                <td>{{ hostname_after }}</td>
+                        </tr>
+                        <tr>
+                                <td>架构</td>
+                                <td>{{ arch_before }}</td>
+                                <td>{{ arch_after }}</td>
+                        </tr>
+                </table>
+                <h2>2. 系统总体资源使用情况</h2>
+                <h3>2.1 CPU使用情况</h3>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        <img src='before/CPU_User_Time.jpg' alt="CPU_User_Time" width=100%>
+                                        <img src='before/CPU_System_Time.jpg' alt="CPU_System_Time" width=100%>
+                                        <img src='before/CPU_Nice_Time.jpg' alt="CPU_Nice_Time" width=100%>
+                                        <img src='before/CPU_IOWait_Time.jpg' alt="CPU_IOWait_Time" width=100%>
+                                        <img src='before/CPU_SoftIRQ_Time.jpg' alt="CPU_SoftIRQ_Time" width=100%>
+                                        <img src='before/CPU_HardIRQ_Time.jpg' alt="CPU_HardIRQ_Time" width=100%>
+                                        <img src='before/CPU_Idle_Time.jpg' alt="CPU_Idle_Time" width=100%>
+                                        <img src='before/CPU_LoadAvg_1min.jpg' alt="CPU_LoadAvg_1min" width=100%>
+                                        <img src='before/CPU_LoadAvg_5min.jpg' alt="CPU_LoadAvg_5min" width=100%>
+                                        <img src='before/CPU_LoadAvg_15min.jpg' alt="CPU_LoadAvg_15min" width=100%>
+                                </td>
+                                <td align="center">
+                                        <img src='after/CPU_User_Time.jpg' alt="CPU_User_Time" width=100%>
+                                        <img src='after/CPU_System_Time.jpg' alt="CPU_System_Time" width=100%>
+                                        <img src='after/CPU_Nice_Time.jpg' alt="CPU_Nice_Time" width=100%>
+                                        <img src='after/CPU_IOWait_Time.jpg' alt="CPU_IOWait_Time" width=100%>
+                                        <img src='after/CPU_SoftIRQ_Time.jpg' alt="CPU_SoftIRQ_Time" width=100%>
+                                        <img src='after/CPU_HardIRQ_Time.jpg' alt="CPU_HardIRQ_Time" width=100%>
+                                        <img src='after/CPU_Idle_Time.jpg' alt="CPU_Idle_Time" width=100%>
+                                        <img src='after/CPU_LoadAvg_1min.jpg' alt="CPU_LoadAvg_1min" width=100%>
+                                        <img src='after/CPU_LoadAvg_5min.jpg' alt="CPU_LoadAvg_5min" width=100%>
+                                        <img src='after/CPU_LoadAvg_15min.jpg' alt="CPU_LoadAvg_15min" width=100%>
+                                </td>  
+                        </tr>                      
+                </table>
+                <h3>2.2 内存使用情况</h3>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        <img src='before/MEM_Physical.jpg' alt="MEM_Physical" width=100%>
+                                        <img src='before/MEM_Free.jpg' alt="MEM_Free" width=100%>
+                                        <img src='before/MEM_Buffer.jpg' alt="MEM_Buffer" width=100%>
+                                        <img src='before/MEM_Cache.jpg' alt="MEM_Cache" width=100%>
+                                        <img src='before/MEM_Cache_Dirty.jpg' alt='MEM_Cache_Dirty' width=100%>
+                                        <img src='before/MEM_Slab.jpg' alt="MEM_Slab" width=100%>
+                                        <img src='before/MEM_Slab_Reclaim.jpg' alt="MEM_Slab_Reclaim" width=100%>
+                                </td>
+                                <td align="center">
+                                        <img src='after/MEM_Physical.jpg' alt="MEM_Physical" width=100%>
+                                        <img src='after/MEM_Free.jpg' alt="MEM_Free" width=100%>
+                                        <img src='after/MEM_Buffer.jpg' alt="MEM_Buffer" width=100%>
+                                        <img src='after/MEM_Cache.jpg' alt="MEM_Cache" width=100%>
+                                        <img src='after/MEM_Cache_Dirty.jpg' alt='MEM_Cache_Dirty' width=100%>
+                                        <img src='after/MEM_Slab.jpg' alt="MEM_Slab" width=100%>
+                                        <img src='after/MEM_Slab_Reclaim.jpg' alt="MEM_Slab_Reclaim" width=100%>
+                                </td>
+                        </tr>
+                </table>
+                <h3>2.3 硬盘使用情况</h3>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        <img src='before/DSK_BandWidth(read).jpg' alt="DSK_BandWidth" width=100%>
+                                        <img src='before/DSK_BandWidth(write).jpg' alt="DSK_BandWidth" width=100%>
+                                        <img src='before/DSK_IOPS(read).jpg' alt="DSK_IOPS" width=100%>
+                                        <img src='before/DSK_IOPS(write).jpg' alt="DSK_IOPS" width=100%>
+                                        <img src='before/DSK_IOPS(discard).jpg' alt="DSK_IOPS" width=100%>
+                                </td>
+                                <td align="center">
+                                        <img src='after/DSK_BandWidth(read).jpg' alt="DSK_BandWidth" width=100%>
+                                        <img src='after/DSK_BandWidth(write).jpg' alt="DSK_BandWidth" width=100%>
+                                        <img src='after/DSK_IOPS(read).jpg' alt="DSK_IOPS" width=100%>
+                                        <img src='after/DSK_IOPS(write).jpg' alt="DSK_IOPS" width=100%>
+                                        <img src='after/DSK_IOPS(discard).jpg' alt="DSK_IOPS" width=100%>                                        
+                                </td>  
+                        </tr>                     
+                </table>
+                <h3>2.4 网络使用情况</h3>
+                <table align="center" border="1">
+                        <th>迁移前</th>
+                        <th>迁移后</th>
+                        <tr>
+                                <td align="center">
+                                        <img src='before/NET_TCP_Send_PPS.jpg' alt="NET_TCP_Send_PPS" width=100%>
+                                        <img src='before/NET_TCP_Recv_PPS.jpg' alt="NET_TCP_Recv_PPS" width=100%>
+                                        <img src='before/NET_TCP_Active_Open.jpg' alt="NET_TCP_Active_Open" width=100%>
+                                        <img src='before/NET_TCP_Passive_Open.jpg' alt="NET_TCP_Passive_Open" width=100%>
+                                        <img src='before/NET_TCP_Retrans_Seg.jpg' alt="NET_TCP_Retrans_Seg" width=100%>
+                                        <img src='before/NET_UDP_Send_PPS.jpg' alt="NET_UDP_Send_PPS" width=100%>
+                                        <img src='before/NET_UDP_Recv_PPS.jpg' alt="NET_UDP_Recv_PPS" width=100%>
+                                </td>
+                                <td align="center">
+                                        <img src='after/NET_TCP_Send_PPS.jpg' alt="NET_TCP_Send_PPS" width=100%>
+                                        <img src='after/NET_TCP_Recv_PPS.jpg' alt="NET_TCP_Recv_PPS" width=100%>
+                                        <img src='after/NET_TCP_Active_Open.jpg' alt="NET_TCP_Active_Open" width=100%>
+                                        <img src='after/NET_TCP_Passive_Open.jpg' alt="NET_TCP_Passive_Open" width=100%>
+                                        <img src='after/NET_TCP_Retrans_Seg.jpg' alt="NET_TCP_Retrans_Seg" width=100%>
+                                        <img src='after/NET_UDP_Send_PPS.jpg' alt="NET_UDP_Send_PPS" width=100%>
+                                        <img src='after/NET_UDP_Recv_PPS.jpg' alt="NET_UDP_Recv_PPS" width=100%>                                </td>  
+                        </tr>                      
+                </table>
+        </body>
+</html>
