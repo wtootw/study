@@ -118,6 +118,32 @@ struct options {
 
 		try {
 			app.parse(argc, argv);
+            
+            if (this->max_count == 0) {
+                std::cout<< "-C, --count Only the integer bigger than 0 is valid." <<std::endl;
+                throw CLI::CallForHelp();
+            }
+
+            if (this->interval_us == 0) {
+                std::cout<< "-i Only the integer bigger than 0 is valid." <<std::endl;
+                throw CLI::CallForHelp();
+            }
+
+            if (this->runtime == 0) {
+                std::cout<< "-t Only the integer bigger than 0 is valid." <<std::endl;
+                throw CLI::CallForHelp();
+            }
+
+            if (this->log_max_size == 0) {
+                std::cout<< "--logsize Only the integer bigger than 0 is valid." <<std::endl;
+                throw CLI::CallForHelp();
+            }
+
+            if (this->log_max_backup == 0) {
+                std::cout<< "--logbackup Only the integer bigger than 0 is valid." <<std::endl;
+                throw CLI::CallForHelp();
+            }
+
 			if (!this->ip.empty())
 			this->run_client = true;
 			if (this->help || (!this->run_client && !this->run_server))
