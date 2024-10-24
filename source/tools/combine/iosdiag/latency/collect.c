@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <assert.h>
+#include <errno.h>
 #include <linux/bpf.h>
 #include <string.h>
 #include <sys/resource.h>
@@ -53,6 +54,31 @@ static int exec_shell_cmd(char *cmd)
 	while (fgets(buf, sizeof(buf) - 1, fp));
 	pclose(fp);
 	return 0;
+}
+
+int create_directory(const char* path, mode_t mode) 
+{
+    struct stat st;
+    if (stat(path, &st) == 0) {
+        if (S_ISDIR(st.st_mode) == 1) {
+            return 0;
+        } 
+        else {
+            return -1;
+        }
+    } else {
+        char* path_copy = strdup(path);
+
+        char* parent_path = dirname(path_copy);
+        
+        create_directory(parent_path, mode);
+        free(path_copy);
+
+        if (mkdir(path, mode) == -1) {
+            return -1;
+        }
+        return 0;
+    }
 }
 
 static int over_threshold(struct iosdiag_req *iop)
@@ -249,7 +275,6 @@ int iosdiag_init(char *devname)
 int iosdiag_run(int timeout, char *output_file)
 {
 	char filepath[256];
-	char cmd[272];
 
 	if (strlen(output_file) > (sizeof(filepath) - 1)) {
 		printf("error: output file name(%s) too large(max %lu bytes)\n",
@@ -257,11 +282,15 @@ int iosdiag_run(int timeout, char *output_file)
 		return -1;
 	}
 	strcpy(filepath, output_file);
-	sprintf(cmd, "mkdir %s -p", dirname(filepath));
-	exec_shell_cmd(cmd);
+	char *dir = dirname(filepath);
+	if (create_directory(dir, 0755) != 0 && errno != EEXIST) {
+        printf("error: create directory \"%s\" fail\n", dir);
+        return -1;
+    }
+
 	g_log_fd = open(output_file, O_RDWR | O_CREAT, 0755);
 	if (g_log_fd < 0) {
-		printf("error: create output file \"%s\" fail\n", output_file);
+		printf("error: open output file \"%s\" fail\n", output_file);
 		return -1;
 	}
 	signal(SIGINT, iosdiag_stop);

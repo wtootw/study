@@ -1,5 +1,6 @@
 #include <sys/mman.h>
 #include <sys/stat.h>
+#include <sys/types.h>
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -144,11 +145,34 @@ static void put_rq_hang_info_buffer(struct rq_hang_info *buf)
 		close(g_fd_rq_hang_detect);
 }
 
+int create_directory(const char* path, mode_t mode) 
+{
+    struct stat st;
+    if (stat(path, &st) == 0) {
+        if (S_ISDIR(st.st_mode) == 1) {
+            return 0;
+        } 
+        else {
+            return -1;
+        }
+    } else {
+        char* path_copy = strdup(path);
+
+        char* parent_path = dirname(path_copy);
+        
+        create_directory(parent_path, mode);
+        free(path_copy);
+
+        if (mkdir(path, mode) == -1) {
+            return -1;
+        }
+        return 0;
+    }
+}
 static int open_result_file(char *filename)
 {
 	int fd;
 	char buf[256];
-	char cmd[272];
 
 	if (strlen(filename) > (sizeof(buf) - 1)) {
 		printf("error: output file name(%s) too large(max %d bytes)\n",
@@ -156,11 +180,15 @@ static int open_result_file(char *filename)
 		return -1;
 	}
 	strcpy(buf, filename);
-	sprintf(cmd, "mkdir %s -p", dirname(buf));
-	exec_shell_cmd(cmd);
+	char *dir = dirname(buf);
+	if (create_directory(dir, 0755) != 0 && errno != EEXIST) {
+        printf("error: create directory \"%s\" fail\n", dir);
+        return -1;
+    }
+
 	fd = open(filename, O_RDWR | O_CREAT, 0755);
 	if (fd < 0) {
-		printf("error: create output file \"%s\" fail\n", filename);
+		printf("error: open output file \"%s\" fail\n", filename);
 		return -1;
 	}
 	return fd;
