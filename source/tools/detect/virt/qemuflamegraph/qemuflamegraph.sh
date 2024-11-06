@@ -29,6 +29,11 @@ monitor() {
         sudo rpm -qa |grep -w "^perf"
 	if [ $? -ne 0 ]; then
 		yum install -y perf
+		sudo rpm -qa |grep -w "^perf"
+		if [ $? -ne 0 ]; then
+			sudo echo "can not install perf"
+			exit -1
+		fi
 	fi
 
 	pid=`sudo ps aux  |grep qemu |grep $domain | awk '{print $2}'`
