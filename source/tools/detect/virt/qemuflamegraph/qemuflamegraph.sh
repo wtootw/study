@@ -64,6 +64,12 @@ monitor() {
 
 }
 
+mk_log_dir() {
+	if [ ! -d "$LOGDIR" ];then
+		sudo mkdir -p $LOGDIR
+	fi
+}
+
 while getopts 't:d:h' OPT; do
 	case $OPT in
 		"h")
@@ -82,5 +88,7 @@ while getopts 't:d:h' OPT; do
 		;;
 	esac
 done
+
+mk_log_dir
 
 monitor
