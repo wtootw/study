@@ -36,6 +36,12 @@ monitor() {
 		fi
 	fi
 
+	sudo ps aux  |grep qemu |grep $domain >/dev/null 2>&1
+        if [ $? -ne 0 ]; then
+                sudo echo "vm can not find: $domain"
+                exit -1
+        fi  
+
 	pid=`sudo ps aux  |grep qemu |grep $domain | awk '{print $2}'`
 	if [[ -z "$pid" ]]; then
                 sudo echo "vm can not find: $domain pid"
