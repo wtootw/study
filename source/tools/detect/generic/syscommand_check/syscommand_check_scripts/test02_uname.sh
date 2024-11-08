@@ -1,6 +1,6 @@
-#!/usr/bin/bash
+#!/bin/bash
 
-# 创建日期: 2024-10-15
+# uname - 用于显示系统的内核和其他相关信息。用于了解当前系统的基本信息，包括操作系统、内核版本、主机名等
 
 # 获取脚本所在目录
 OET_PATH=$(cd "$(dirname "$0")" || exit 1; pwd)
@@ -18,16 +18,19 @@ function run_test() {
     uname_passed=false
 
     # 检查 uname 命令
-    if command -v uname > /dev/null 2>&1; then
-        uname -a >/dev/null
-        local result=$?
-        CHECK_RESULT $result 0 0 "uname -a 命令执行失败"
-        if [ $? -eq 0 ]; then
-            uname_passed=true
-        fi
+    uname_output=$(uname -a)
+    uname_result=$?
+
+    if [ $uname_result -eq 0 ]; then
+        uname_passed=true
+        #log_info "uname 命令: 通过"
+        log_info "uname 命令输出: $uname_output"
     else
-        CHECK_RESULT 1 0 0 "uname 命令未找到"
+        log_error "uname 命令: 失败"
+        log_error "uname 命令输出: $uname_output"
     fi
+
+    #log_info "完成测试!"
 }
 
 # 环境清理
