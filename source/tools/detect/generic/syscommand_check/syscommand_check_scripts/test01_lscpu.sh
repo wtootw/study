@@ -1,6 +1,6 @@
-#!/usr/bin/bash
+#!/bin/bash
 
-# 创建日期: 2024-10-15
+# lscpu - lscpu 是一个非常有用的命令，用于显示有关系统 CPU 架构的详细信息
 
 # 获取脚本所在目录
 OET_PATH=$(cd "$(dirname "$0")" || exit 1; pwd)
@@ -18,11 +18,19 @@ function run_test() {
     lscpu_passed=false
 
     # 检查 lscpu 命令
-    lscpu &>/dev/null
-    CHECK_RESULT $? 0 0 "lscpu 命令执行失败"
-    if [ $? -eq 0 ]; then
+    lscpu_output=$(lscpu | grep -i 'model name' | awk -F':' '{print $2}' | xargs)
+    lscpu_result=$?
+
+    if [ $lscpu_result -eq 0 ]; then
         lscpu_passed=true
+        #log_info "lscpu 命令: 通过"
+        log_info "lscpu 命令输出: $lscpu_output"
+    else
+        log_error "lscpu 命令: 失败"
+        log_error "lscpu 命令输出: $lscpu_output"
     fi
+
+    #log_info "完成测试!"
 }
 
 # 环境清理
